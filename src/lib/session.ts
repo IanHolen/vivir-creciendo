@@ -38,9 +38,17 @@ export async function getSessionUser(searchParams?: {
     vista === "logueado" ? true : vista === "deslogueado" ? false : user != null;
   if (!isLoggedIn) return { isLoggedIn: false, name: null };
 
-  const name =
-    (user?.user_metadata?.name as string | undefined) ??
-    user?.email?.split("@")[0] ??
+  // Nombre: metadatos de la cuenta y, si faltan (cuentas viejas), el perfil.
+  // Solo como último recurso el comienzo del correo (dic-2026: antes la barra
+  // decía "holenderian" aunque el perfil tuviera nombre).
+  let name =
+    (user?.user_metadata?.name as string | undefined)?.trim() ||
+    (user?.user_metadata?.full_name as string | undefined)?.trim() ||
     null;
+  if (!name && user) {
+    const { data: perfil } = await supabase.from("profiles").select("full_name").eq("id", user.id).maybeSingle();
+    name = (perfil?.full_name as string | null)?.trim() || null;
+  }
+  if (!name) name = user?.email?.split("@")[0] ?? null;
   return { isLoggedIn, name };
 }

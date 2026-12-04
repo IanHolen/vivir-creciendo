@@ -70,6 +70,7 @@ export default async function PerfilPage({
     "1": "Tus cambios se guardaron.",
     cancelada: "Tu membresía quedó cancelada. Sigues participando hasta el final del período que ya pagaste.",
     "ya-activa": "Tu membresía ya está activa.",
+    password: "Tu contraseña se actualizó. Ya puedes entrar con la nueva.",
   };
   const MENSAJES_ERROR: Record<string, string> = {
     "no-activa": "No tienes una membresía activa para cancelar.",
@@ -335,11 +336,15 @@ export default async function PerfilPage({
           {/* Cancelar: detrás de un <details>, como todo lo irreversible del
               sitio. HTML puro, funciona sin JavaScript. */}
           {sub && (sub.status === "ACTIVE" || sub.status === "authorized" || suspendida) && !cancelada && (
-            <details className="mt-8 rounded-2xl border border-vc-cream p-5">
-              <summary className="cursor-pointer text-lg font-semibold text-vc-blue-dark">
-                Cancelar mi membresía
+            <details className="mt-8 rounded-2xl border border-vc-cream p-5 group">
+              {/* Botón visible (fundadoras, dic-2026): antes era un texto plegado
+                  y no se encontraba. Al abrirlo muestra la explicación y la
+                  confirmación; sigue siendo HTML puro. */}
+              <summary className="list-none cursor-pointer inline-flex items-center justify-center min-h-[52px] px-6 py-3 rounded-xl border-2 border-vc-blue text-vc-blue-dark hover:bg-vc-blue/5 font-semibold text-lg transition-colors focus-visible:ring-4 focus-visible:ring-vc-blue/50 [&::-webkit-details-marker]:hidden">
+                <span className="group-open:hidden">Cancelar mi membresía</span>
+                <span className="hidden group-open:inline">Mejor no, me quedo</span>
               </summary>
-              <p className="mt-3 text-base text-vc-blue-dark/70 leading-relaxed">
+              <p className="mt-5 text-base text-vc-blue-dark/70 leading-relaxed">
                 {cancelacion.text}
               </p>
               <form action={cancelarSuscripcion} className="mt-4">

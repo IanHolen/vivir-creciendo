@@ -7,6 +7,7 @@ import {
   UserCheck,
 } from "lucide-react";
 import { beneficios, beneficiosTitle, memberCountLine } from "@/lib/content";
+import Marca from "@/components/Marca";
 
 /**
  * Sección 03 — Qué vas a ganar acá (documento de las fundadoras, nov-2026).
@@ -32,7 +33,7 @@ export default function Beneficios() {
     <section className="bg-vc-cream py-20 md:py-28 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
         <h2 data-reveal className="font-(family-name:--font-display) text-3xl md:text-4xl font-black text-vc-blue text-center uppercase tracking-tight">
-          {beneficiosTitle}
+          <Marca texto={beneficiosTitle} />
         </h2>
         {miembros && (
           <p className="mt-5 flex justify-center">

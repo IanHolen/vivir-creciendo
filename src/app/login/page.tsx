@@ -5,6 +5,7 @@ import AuthShell, {
   authLabelClass,
 } from "@/components/AuthShell";
 import { login } from "@/lib/auth-actions";
+import RecordarCredencial from "@/components/RecordarCredencial";
 
 export const metadata = {
   title: "Entrar — Vivir Creciendo",
@@ -59,6 +60,7 @@ export default async function LoginPage({
 
       {/* Iniciar sesión — debajo, secundario. */}
       <form action={login} className="mt-6 space-y-5">
+        <RecordarCredencial />
         {destino && <input type="hidden" name="next" value={destino} />}
         <div>
           <label htmlFor="email" className={authLabelClass}>
@@ -69,7 +71,7 @@ export default async function LoginPage({
             name="email"
             type="email"
             required
-            autoComplete="email"
+            autoComplete="username"
             placeholder="tucorreo@ejemplo.com"
             className={authInputClass}
           />

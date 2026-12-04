@@ -39,6 +39,12 @@ export async function updateMyProfile(formData: FormData) {
     redirect("/perfil?error=" + encodeURIComponent(profileErrorMessage(data.error)));
   }
 
+  // También en los metadatos de la cuenta, que es lo primero que mira la
+  // barra ("Hola, X"): así el cambio se ve en todas las páginas al instante.
+  if (fullName) {
+    await supabase.auth.updateUser({ data: { name: fullName, full_name: fullName } });
+  }
+
   // El nombre se ve en el navbar ("Hola, X") y en el perfil.
   revalidatePath("/perfil");
   revalidatePath("/");

@@ -1,5 +1,7 @@
+import Link from "next/link";
 import Image from "next/image";
 import {
+  ArrowRight,
   User,
   UsersRound,
   Laptop,
@@ -112,6 +114,16 @@ export default async function Nosotros() {
           </h3>
           <div className="mt-8">
             <VideoFundadoras />
+          </div>
+          {/* Botón debajo del video (fundadoras, dic-2026). */}
+          <div className="mt-8 text-center">
+            <Link
+              href="/membresia"
+              className="inline-flex items-center justify-center gap-2 min-h-[56px] px-8 py-4 bg-vc-orange hover:bg-vc-orange-light text-white font-semibold text-lg md:text-xl rounded-xl transition-colors focus-visible:ring-4 focus-visible:ring-vc-blue/50 shadow-lg"
+            >
+              Quisiera participar
+              <ArrowRight className="w-5 h-5" aria-hidden="true" />
+            </Link>
           </div>
         </div>
 

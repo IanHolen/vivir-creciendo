@@ -1,9 +1,11 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { headers } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
 import { destinoSeguro } from "@/lib/safe-redirect";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { enviarRecuperacion } from "@/lib/email/recuperar";
+import { siteUrl } from "@/lib/email/plantilla";
 
 /**
  * Acciones de sesión (Supabase Auth email+password — contrato back f661857c).
@@ -112,17 +114,45 @@ async function edgeErrorCode(
   return (error as { message?: string })?.message ?? "";
 }
 
-/** Paso 1 de recuperar: enviar el correo con el enlace. */
+/**
+ * Paso 1 de recuperar: mandar el correo con el enlace (dic-2026).
+ *
+ * El enlace se genera acá con la clave de administración
+ * (auth.admin.generateLink) y el correo sale por Resend con la plantilla de
+ * la comunidad: no depende del SMTP de Supabase ni de su template. El token
+ * se canjea en /auth/callback (token_hash + type=recovery) y de ahí va a
+ * /recuperar/nueva con sesión de recuperación.
+ *
+ * Siempre se muestra "enviado", exista o no la cuenta: no revelamos qué
+ * correos están registrados.
+ */
 export async function requestPasswordReset(formData: FormData) {
-  const email = String(formData.get("email") ?? "").trim();
-  const supabase = await createClient();
-  const origin = (await headers()).get("origin") ?? "";
+  const email = String(formData.get("email") ?? "").trim().toLowerCase();
+  if (!email || !email.includes("@")) {
+    redirect("/recuperar?error=" + encodeURIComponent("Escribe el correo con el que te registraste."));
+  }
 
-  await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: `${origin}/auth/callback?next=/recuperar/nueva`,
-  });
+  try {
+    const admin = createAdminClient();
+    const { data, error } = await admin.auth.admin.generateLink({ type: "recovery", email });
+    if (!error && data?.properties?.hashed_token) {
+      const base = siteUrl();
+      const url =
+        `${base}/auth/callback?token_hash=${encodeURIComponent(data.properties.hashed_token)}` +
+        `&type=recovery&next=${encodeURIComponent("/recuperar/nueva")}`;
+      const nombre =
+        (data.user?.user_metadata as { full_name?: string; name?: string } | undefined)?.full_name ??
+        (data.user?.user_metadata as { name?: string } | undefined)?.name ??
+        null;
+      const ok = await enviarRecuperacion({ to: email, nombre, url });
+      if (!ok) console.error("[recuperar] no se pudo enviar el correo a", email);
+    } else if (error && !/not found|no user/i.test(error.message)) {
+      console.error("[recuperar] generateLink:", error.message);
+    }
+  } catch (e) {
+    console.error("[recuperar] error inesperado:", e);
+  }
 
-  // Siempre mostramos éxito (no revelar qué correos existen).
   redirect("/recuperar?enviado=1");
 }
 
@@ -146,7 +176,7 @@ export async function updatePassword(formData: FormData) {
         )
     );
   }
-  redirect("/?password=actualizada");
+  redirect("/perfil?ok=password");
 }
 
 function friendlySignupError(code: string): string {

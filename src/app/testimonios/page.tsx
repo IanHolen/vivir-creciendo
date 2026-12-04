@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Video } from "lucide-react";
+import { ArrowRight, Video } from "lucide-react";
+import BotonRegresar from "@/components/BotonRegresar";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
@@ -127,16 +128,12 @@ export default async function TestimoniosPage({
           </div>
         </section>
 
-        {/* Único botón de regreso (fundadoras, 17-nov-2026): naranja, fijo en
-            la esquina superior derecha justo debajo de la barra (h-20 / md:h-24
-            del Navbar), así acompaña al visitante mientras baja por los videos. */}
-        <Link
-          href="/"
-          className="fixed top-24 md:top-28 right-4 sm:right-6 z-30 inline-flex items-center gap-2 min-h-[52px] px-5 rounded-full bg-vc-orange hover:bg-vc-orange-light text-white text-base sm:text-lg font-semibold shadow-xl transition-colors focus-visible:ring-4 focus-visible:ring-white/60"
-        >
-          <ArrowLeft className="w-5 h-5" aria-hidden="true" />
-          Regresar a la página principal
-        </Link>
+        {/* Único botón de regreso (fundadoras, dic-2026): naranja, fijo en la
+            esquina superior derecha debajo de la barra, y vuelve a la página
+            desde la que se llegó (o a la portada si se entró directo). */}
+        <BotonRegresar className="fixed top-24 md:top-28 right-4 sm:right-6 z-30 inline-flex items-center gap-2 min-h-[52px] px-5 rounded-full bg-vc-orange hover:bg-vc-orange-light text-white text-base sm:text-lg font-semibold shadow-xl transition-colors focus-visible:ring-4 focus-visible:ring-white/60">
+          Regresar
+        </BotonRegresar>
       </main>
       <Footer />
       <WhatsAppFloat />

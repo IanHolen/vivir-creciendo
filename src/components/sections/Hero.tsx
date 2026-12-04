@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { heroContent, memberCountLine } from "@/lib/content";
 import { getSiteMedia } from "@/lib/media-queries";
+import Marca from "@/components/Marca";
 
 /**
  * Sección 01 — Hero.
@@ -42,7 +43,7 @@ export default async function Hero() {
                 angosta que justificar abre ríos de espacio incluso con
                 guionado, y ahí el centrado se lee mejor. */}
             <p className="mt-6 text-lg md:text-xl text-vc-ink leading-relaxed max-w-2xl mx-auto lg:mx-0 lg:text-justify">
-              {heroContent.subtitle}
+              <Marca texto={heroContent.subtitle} />
             </p>
 
             <div className="mt-8 flex flex-col items-center lg:items-start">

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import AuthShell from "@/components/AuthShell";
+import AuthShell, { authInputClass, authLabelClass, authButtonClass } from "@/components/AuthShell";
+import { requestPasswordReset } from "@/lib/auth-actions";
 import { siteConfig } from "@/lib/content";
 
 export const metadata = {
@@ -7,43 +8,74 @@ export const metadata = {
 };
 
 /**
- * Recuperar contraseña — interino (contrato back 64a815fb).
- * El auto-servicio por correo (resetPasswordForEmail) requiere SMTP propio,
- * que todavía no está configurado. Mientras tanto, recuperación asistida:
- * la persona escribe al equipo y un admin le fija una contraseña nueva
- * (Edge Function admin-set-password, disponible en el panel admin).
+ * Recuperar contraseña — autoservicio (dic-2026).
+ * La persona escribe su correo, le llega un enlace (correo de la comunidad por
+ * Resend) y en /recuperar/nueva elige la contraseña. Si algo falla, abajo
+ * queda el contacto de siempre.
  */
-export default function RecuperarPage() {
+export default async function RecuperarPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ enviado?: string; error?: string }>;
+}) {
+  const sp = await searchParams;
+  const enviado = sp.enviado === "1";
+
   return (
     <AuthShell
       title="Recuperar contraseña"
-      subtitle="Te ayudamos a recuperar tu acceso."
+      subtitle={enviado ? undefined : "Escribe tu correo y te mandamos un enlace para crear una contraseña nueva."}
+      error={sp.error}
+      notice={enviado ? "Si ese correo está registrado, en unos minutos te llega un enlace para crear tu nueva contraseña. Revisa también la carpeta de correo no deseado." : undefined}
       footer={
         <p>
-          <Link
-            href="/login"
-            className="text-vc-blue-dark/70 hover:text-vc-orange hover:underline"
-          >
+          <Link href="/login" className="text-vc-blue-dark/70 hover:text-vc-orange hover:underline">
             ← Volver a iniciar sesión
           </Link>
         </p>
       }
     >
-      <div className="mt-6 space-y-4 text-lg text-vc-blue-dark/80 leading-relaxed">
-        <p>
-          Por ahora, para crear una contraseña nueva, escríbenos y te ayudamos
-          enseguida:
-        </p>
+      {!enviado && (
+        <form action={requestPasswordReset} className="mt-8 space-y-6">
+          <div>
+            <label htmlFor="email" className={authLabelClass}>
+              Tu correo
+            </label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              required
+              autoComplete="username"
+              inputMode="email"
+              placeholder="nombre@correo.com"
+              className={authInputClass}
+            />
+          </div>
+          <button type="submit" className={authButtonClass}>
+            Enviarme el enlace
+          </button>
+        </form>
+      )}
+
+      <p className="mt-8 text-base text-vc-blue-dark/60 leading-relaxed text-center">
+        {enviado ? "¿No te llegó? Vuelve a pedirlo en unos minutos o escríbenos a " : "¿Tienes algún problema? Escríbenos a "}
         <a
           href={`mailto:${siteConfig.email}?subject=Recuperar%20mi%20contrase%C3%B1a`}
-          className="block w-full text-center min-h-[56px] px-6 py-4 bg-vc-orange hover:bg-vc-orange-light text-white font-semibold rounded-xl transition-colors focus-visible:ring-4 focus-visible:ring-vc-orange"
+          className="font-semibold text-vc-blue underline underline-offset-4"
         >
-          Escribir a {siteConfig.email}
+          {siteConfig.email}
         </a>
-        <p className="text-base text-vc-blue-dark/60">
-          Muy pronto vas a poder cambiarla tú mismo desde aquí.
-        </p>
-      </div>
+        {enviado && (
+          <>
+            {" "}
+            ·{" "}
+            <Link href="/recuperar" className="font-semibold text-vc-blue underline underline-offset-4">
+              Pedir otro enlace
+            </Link>
+          </>
+        )}
+      </p>
     </AuthShell>
   );
 }

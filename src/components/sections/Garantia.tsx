@@ -1,6 +1,7 @@
 import { ShieldCheck } from "lucide-react";
 import { garantia } from "@/lib/content";
 import { enPreinscripcion, fechaLarga, PREINSCRIPCION } from "@/lib/payments/plans";
+import Marca from "@/components/Marca";
 
 /**
  * Sección 09 — La garantía (documento de las fundadoras, nov-2026).
@@ -23,7 +24,7 @@ export default function Garantia() {
           />
         </span>
         <h2 className="mt-6 font-(family-name:--font-display) text-3xl md:text-4xl font-black text-vc-blue-dark tracking-tight text-balance">
-          {garantia.title}
+          <Marca texto={garantia.title} />
         </h2>
         <div className="mt-6 space-y-2">
           {preinscripcion && (

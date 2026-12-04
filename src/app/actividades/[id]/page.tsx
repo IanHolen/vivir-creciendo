@@ -169,12 +169,14 @@ export default async function ActivityDetailPage({
         {/* Imagen (si la actividad tiene una) */}
         {activity.image_url && (
           <section className="px-4 sm:px-6 lg:px-8 -mt-8 md:-mt-12">
-            <div className="max-w-3xl mx-auto">
+            {/* Las placas son verticales (dic-2026): se muestran completas,
+                centradas y con ancho acotado, en vez de recortadas en banda. */}
+            <div className="max-w-md mx-auto">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={activity.image_url}
                 alt={activity.title}
-                className="w-full rounded-3xl shadow-xl object-cover max-h-[28rem]"
+                className="w-full rounded-3xl shadow-xl"
               />
             </div>
           </section>

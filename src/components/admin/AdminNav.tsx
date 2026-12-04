@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   CalendarDays,
+  LayoutDashboard,
   Plus,
   ShieldCheck,
   ImagePlay,
@@ -16,6 +17,7 @@ import {
 const NUEVA = "/admin/actividades/nueva";
 
 const tabs = [
+  { href: "/admin/resumen", label: "Resumen", icon: LayoutDashboard },
   { href: "/admin", label: "Actividades", icon: CalendarDays },
   { href: NUEVA, label: "Nueva actividad", icon: Plus },
   { href: "/admin/multimedia", label: "Multimedia", icon: ImagePlay },

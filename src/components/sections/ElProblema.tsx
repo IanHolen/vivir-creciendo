@@ -1,4 +1,5 @@
 import { elProblema } from "@/lib/content";
+import Marca from "@/components/Marca";
 
 /**
  * Sección 02 — El problema (documento de las fundadoras, nov-2026).
@@ -29,7 +30,7 @@ export default function ElProblema() {
           {elProblema.enfasis}
         </p>
         <p className="text-lg md:text-xl leading-relaxed text-vc-ink text-balance">
-          {elProblema.cierre}
+          <Marca texto={elProblema.cierre} />
         </p>
       </div>
     </section>

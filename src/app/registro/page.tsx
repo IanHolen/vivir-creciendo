@@ -6,6 +6,7 @@ import AuthShell, {
   authButtonClass,
 } from "@/components/AuthShell";
 import { signup } from "@/lib/auth-actions";
+import RecordarCredencial from "@/components/RecordarCredencial";
 
 export const metadata = {
   title: "Crear cuenta — Vivir Creciendo",
@@ -37,6 +38,7 @@ export default async function RegistroPage({
       }
     >
       <form action={signup} data-meta-lead="Registro de cuenta" className="mt-8 space-y-6">
+        <RecordarCredencial />
         {destino && <input type="hidden" name="next" value={destino} />}
         <div>
           <label htmlFor="name" className={authLabelClass}>
@@ -62,7 +64,7 @@ export default async function RegistroPage({
             name="email"
             type="email"
             required
-            autoComplete="email"
+            autoComplete="username"
             placeholder="tucorreo@ejemplo.com"
             className={authInputClass}
           />

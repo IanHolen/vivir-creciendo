@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   title:
     "Vivir Creciendo — La comunidad online +65 en español | Crece, conecta, pertenece",
   description:
-    "Comunidad online en español para personas de 65 años en adelante. Actividades semanales en vivo: cine, grupos de escucha, salud y cultura. Primera actividad gratis, sin compromiso.",
+    "Comunidad online en español para personas de 65 años en adelante. Actividades en vivo cada mes: cine, grupos de escucha, salud y cultura. Primera actividad gratis, sin compromiso.",
 };
 
 export default function RootLayout({

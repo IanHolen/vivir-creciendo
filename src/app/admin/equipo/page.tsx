@@ -127,8 +127,7 @@ export default async function EquipoPage() {
           <p className={`${hintClass} flex items-start gap-2 mt-6`}>
             <Info className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
             <span>
-              Esto existe porque todavía no hay envío de correos configurado.
-              Cuando lo haya, la gente podrá recuperarla sola.
+              Cada persona puede recuperar su contraseña sola desde «¿Olvidaste tu contraseña?» en la pantalla de entrada: le llega un correo con un enlace. Esto es el respaldo para cuando alguien no recibe el correo o no lo encuentra.
             </span>
           </p>
         </Card>

@@ -82,7 +82,7 @@ export async function enviarInvitacion(input: {
   const lineas = [
     saludo(input.nombre),
     `Hace unos días compartiste con nosotras ${input.actividad}. Ojalá te hayas sentido como en casa.`,
-    "Si te quedaste con ganas de más, la comunidad completa te espera: Caminando Juntos cada semana, Cine Reflexión, Salud y Bienestar, charlas con especialistas y la compañía de personas que están viviendo esta etapa como tú.",
+    "Si te quedaste con ganas de más, la comunidad completa te espera: Caminando Juntos, Cine Reflexión, Salud y Bienestar, charlas con especialistas y la compañía de personas que están viviendo esta etapa como tú.",
     `Y puedes probarla sin riesgo: hoy no pagas nada, el primer cobro sería el ${fecha}, y si antes decides que no es para ti, cancelas y listo.`,
   ];
   const html = armarHtml({

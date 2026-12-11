@@ -5,6 +5,7 @@ import { modalidadLabel, planMeta, type Activity } from "@/lib/activities";
 import type { RegistroStatus } from "@/lib/registrations";
 import { googleCalendarUrl, icsDe, icsFilename } from "@/lib/calendario";
 import { LOGO_BLANCO_PNG_BASE64 } from "@/lib/email/logo";
+import { instanteDe, horariosReferencia } from "@/lib/zonas";
 
 /**
  * Correo de confirmación de inscripción a una actividad (Resend).
@@ -70,10 +71,16 @@ export function armarCorreoConfirmacion(input: {
   const saludo = input.nombre ? `Hola, ${input.nombre}:` : "Hola:";
   const google = googleCalendarUrl(a, urlActividad);
 
+  // Hora en varias ciudades (fundadoras, dic-2026): la actividad se carga en
+  // la zona de un país y cada persona tiene que ver la suya.
+  const instante = a.cal_inicio && a.cal_zona ? instanteDe(a.cal_inicio, a.cal_zona) : null;
+  const enTuZona = instante && a.cal_zona ? horariosReferencia(instante, a.cal_zona).join(" · ") : null;
+
   const ficha: [string, string | null | undefined][] = [
     ["Plan", plan?.label],
     ["Fecha", a.fecha],
     ["Horario", a.hora],
+    ["Hora según tu país", enTuZona],
     ["Frecuencia", a.frecuencia],
     ["Duración", a.duracion],
     ["Modalidad", modalidadLabel(a.modalidad)],

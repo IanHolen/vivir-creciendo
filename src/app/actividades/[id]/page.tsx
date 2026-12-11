@@ -28,6 +28,7 @@ import { getSessionUser } from "@/lib/session";
 import { getAccessState } from "@/lib/registrations";
 import ActivityRegisterButton from "@/components/ActivityRegisterButton";
 import { enlacesCalendario } from "@/lib/calendario";
+import HoraLocal from "@/components/HoraLocal";
 
 export const metadata = {
   title: "Actividad — Vivir Creciendo",
@@ -122,6 +123,7 @@ export default async function ActivityDetailPage({
     ? `${activity.precio ?? ""}${activity.precio ? " · " : ""}${activity.precio_nota}`
     : activity.precio;
   const hasFicha =
+    activity.cal_inicio ||
     activity.fecha ||
     activity.hora ||
     activity.frecuencia ||
@@ -189,6 +191,10 @@ export default async function ActivityDetailPage({
               <dl className="grid grid-cols-1 sm:grid-cols-2 gap-6 rounded-3xl bg-vc-cream/40 border border-vc-cream p-8 md:p-10">
                 <FichaRow icon={CalendarDays} label="Fecha" value={activity.fecha} />
                 <FichaRow icon={Clock} label="Horario" value={activity.hora} />
+                {/* Hora convertida a la zona del dispositivo de la persona. */}
+                {activity.cal_inicio && activity.cal_zona && (
+                  <HoraLocal inicio={activity.cal_inicio} zona={activity.cal_zona} />
+                )}
                 <FichaRow
                   icon={Repeat}
                   label="Frecuencia"

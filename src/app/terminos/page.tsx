@@ -57,7 +57,7 @@ export default function TerminosPage() {
       <section>
         <h2>5. Cancelar</h2>
         <p>
-          No hay permanencia mínima ni penalización. Cancelas desde tu perfil, sin llamadas ni trámites. Cancelar significa que la membresía no se renueva: sigue activa hasta el final del periodo que ya pagaste (el mes, o el año completo en el plan anual) y no se genera el cobro siguiente. Los pagos ya realizados no se reembolsan, ni total ni proporcionalmente. Si tienes un problema con un cobro, <BotonEscribenos variante="enlace" asunto="Problema con un cobro">escríbenos</BotonEscribenos> y lo resolvemos personalmente.
+          No hay permanencia mínima ni penalización. Cancelas desde tu perfil, sin llamadas ni trámites. Cancelar significa que la membresía no se renueva: sigue activa hasta el final del periodo que ya pagaste (el mes, o el año completo en el plan anual) y no se genera el cobro siguiente. Los pagos ya realizados no se reembolsan, ni total ni proporcionalmente. Si tienes un problema con un cobro, <BotonEscribenos variante="enlace" asunto="Problema con un cobro">escríbenos a {legal.email}</BotonEscribenos> y lo resolvemos personalmente.
         </p>
       </section>
 

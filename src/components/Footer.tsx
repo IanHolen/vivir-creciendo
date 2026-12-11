@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Logo from "./Logo";
 import { siteConfig, navLinks, footerContent, whatsappHref } from "@/lib/content";
-import { mailtoEscribenos } from "@/components/BotonEscribenos";
+import { mailtoEscribenos } from "@/lib/escribenos";
 
 // Íconos de marca inline: lucide-react 1.x ya no exporta Instagram/Facebook.
 function InstagramIcon({ className }: { className?: string }) {

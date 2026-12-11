@@ -104,7 +104,7 @@ export default async function SuscripcionesPage() {
       <Card
         icon={Banknote}
         title="Precios en pesos (Mercado Pago)"
-        hint="PayPal cobra en dólares los precios de la web. Mercado Pago cobra en pesos argentinos: estos son los montos. Si quedan vacíos, en la página de pago solo aparece PayPal."
+        hint="Son los precios de la MEMBRESÍA (no de cada actividad). PayPal cobra en dólares los precios de la web; Mercado Pago cobra en pesos argentinos y necesita un monto fijo: no se convierte solo con la cotización del día, lo fijan ustedes acá y lo pueden actualizar cuando quieran. Quien elige Mercado Pago ve este monto; quien elige PayPal, el de dólares. Si quedan vacíos, en la página de pago solo aparece PayPal."
         className="mt-6"
       >
         <form action={guardarPreciosArs} className="grid grid-cols-1 sm:grid-cols-2 gap-5">

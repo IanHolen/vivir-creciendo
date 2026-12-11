@@ -94,7 +94,7 @@ export const socialProof = {
   items: [
     "Facilitado por expertas con 40 años de experiencia",
     "Comunidad global en español",
-    "Actividades semanales",
+    "Actividades en vivo todos los meses",
   ],
 };
 
@@ -139,7 +139,7 @@ export const beneficios = [
   {
     icon: "MessagesSquare" as const,
     title: "Conversaciones que dan ganas de volver",
-    text: "Cada semana, un tema nuevo para compartir, escuchar, reflexionar y aprender. No son clases: son encuentros entre personas.",
+    text: "En cada encuentro, un tema nuevo para compartir, escuchar, reflexionar y aprender. No son clases: son encuentros entre personas.",
   },
   {
     icon: "HeartHandshake" as const,
@@ -284,7 +284,7 @@ export const pillars = [
     icon: "Lightbulb" as const,
     title: "MENTE ACTIVA",
     description:
-      "Cine Reflexión, charlas con expertos y temas que invitan a pensar diferente. Cada semana una nueva propuesta para ampliar la mirada, aprender y seguir descubriendo, junto a personas con la misma curiosidad por seguir creciendo.",
+      "Cine Reflexión, charlas con expertos y temas que invitan a pensar diferente. Cada mes una nueva propuesta para ampliar la mirada, aprender y seguir descubriendo, junto a personas con la misma curiosidad por seguir creciendo.",
   },
   {
     icon: "Users" as const,
@@ -507,7 +507,7 @@ export const membershipPlans: MembershipPlan[] = [
       "Cine Reflexión: te enviamos la película, la ves y reflexionamos juntos",
       // Nombres de las actividades tal cual se llaman, con mayúsculas (fundadoras,
       // 17-nov-2026): antes decía "Círculo de escucha".
-      "Caminando Juntos: un encuentro semanal en un espacio de confianza para compartir lo que estás viviendo",
+      "Caminando Juntos: un encuentro mensual en un espacio de confianza para compartir lo que estás viviendo",
       "Salud y Bienestar: exploramos la nutrición desde una mirada integral para cultivar salud, energía y bienestar",
       "Descuento en actividades especiales y talleres",
     ],

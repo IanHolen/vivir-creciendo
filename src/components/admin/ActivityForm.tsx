@@ -465,7 +465,11 @@ export default function ActivityForm({
           <p className={hintClass}>JPG o PNG, máximo 5 MB.</p>
         </Card>
 
-        <Card icon={Tag} title="Precio e inscripción">
+        <Card
+          icon={Tag}
+          title="Precio y enlace para entrar"
+          hint="El precio es solo para actividades especiales o talleres con costo aparte; las actividades de la membresía van sin precio."
+        >
           <div className="space-y-5">
             <Field label="Precio">
               <TextInput
@@ -481,12 +485,15 @@ export default function ActivityForm({
                 placeholder="Precio especial hasta el 3 de julio"
               />
             </Field>
-            <Field label="Enlace de inscripción">
+            <Field
+              label="Enlace de Zoom (para entrar a la actividad)"
+              hint="El enlace de la reunión de Zoom (o Meet). Es el que recibe por correo quien se inscribe, con el botón «Entrar a la actividad». Si queda vacío, el correo sale sin botón de entrada."
+            >
               <TextInput
                 name="enlace_inscripcion"
                 type="url"
                 defaultValue={a?.enlace_inscripcion ?? ""}
-                placeholder="https://..."
+                placeholder="https://us02web.zoom.us/j/…"
               />
             </Field>
           </div>
